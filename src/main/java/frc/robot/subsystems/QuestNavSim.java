@@ -94,15 +94,23 @@ public class QuestNavSim implements AutoCloseable {
         SmartDashboard.setDefaultNumber(ROOT + "OriginDeg", 0.0);
     }
 
+    /**
+     * NetworkTables ports. Normally the standard ones (the robot's server in `simulateJava`).
+     * build.gradle gives unit tests their own ports, so tests can run while the sim GUI is open:
+     * on the standard ports the test's headset would connect to the running sim instead.
+     */
+    private static final int NT_PORT3 = Integer.getInteger("questnav.sim.ntPort3", NetworkTableInstance.kDefaultPort3);
+    private static final int NT_PORT4 = Integer.getInteger("questnav.sim.ntPort4", NetworkTableInstance.kDefaultPort4);
+
     private static NetworkTableInstance connectHeadsetClient() {
         NetworkTableInstance robot = NetworkTableInstance.getDefault();
         // `simulateJava` already runs a server; plain unit tests do not.
         if (!robot.getNetworkMode().contains(NetworkTableInstance.NetworkMode.kServer)) {
-            robot.startServer("", "", NetworkTableInstance.kDefaultPort3, NetworkTableInstance.kDefaultPort4);
+            robot.startServer("", "", NT_PORT3, NT_PORT4);
         }
         NetworkTableInstance headset = NetworkTableInstance.create();
         headset.startClient4("QuestNavSim");
-        headset.setServer("127.0.0.1", NetworkTableInstance.kDefaultPort4);
+        headset.setServer("127.0.0.1", NT_PORT4);
         return headset;
     }
 

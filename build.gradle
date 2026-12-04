@@ -78,6 +78,9 @@ dependencies {
 test {
     useJUnitPlatform()
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+    // Own NetworkTables ports for tests (see QuestNavSim), so they don't talk to a running sim.
+    systemProperty 'questnav.sim.ntPort3', '1745'
+    systemProperty 'questnav.sim.ntPort4', '5820'
 }
 
 // Simulation configuration (e.g. environment variables).

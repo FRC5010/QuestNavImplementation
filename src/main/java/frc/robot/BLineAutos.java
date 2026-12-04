@@ -89,6 +89,14 @@ public class BLineAutos {
         chooser.addOption(name, name);
     }
 
+    /**
+     * Draws a path that was made in code (for example a pathfinding route) on the field as
+     * "Planned Path". It is already in field coordinates for the robot's alliance: not flipped.
+     */
+    public void drawPlannedPath(Path path) {
+        BLineField.drawPath(field, "Planned Path", path);
+    }
+
     /** Names (without ".json") of every path file in the deploy directory, sorted. */
     public static List<String> discoverPathNames() {
         File[] files = new File(Filesystem.getDeployDirectory(), PATHS_DIRECTORY)
